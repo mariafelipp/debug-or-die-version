@@ -3,12 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PROGRAMMING IMPOSTOR</title>
+    <meta name="theme-color" content="#000000">
+    <title>Debug or Die</title>
 
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/branding/icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/branding/icon-180.png">
     <link rel="stylesheet" href="style.css">
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
+    <dialog id="app-splash" class="app-splash" aria-label="Abertura do jogo">
+        <img src="assets/branding/debug-or-die.png" alt="Debug or Die" width="325" height="326" fetchpriority="high">
+    </dialog>
+    <script>
+        {
+            const splash = document.getElementById("app-splash");
+
+            if (typeof splash.showModal === "function") {
+                splash.showModal();
+                const closeSplash = () => {
+                    window.clearTimeout(fallback);
+                    splash.close();
+                };
+                const fallback = window.setTimeout(closeSplash, 4500);
+
+                splash.querySelector("img").decode().then(() => {
+                    window.setTimeout(closeSplash, 1800);
+                }, closeSplash);
+            }
+        }
+    </script>
 
     <!-- BOTÃO DE CONFIGURAÇÕES FLUTUANTE -->
     <button id="settings-trigger-btn" class="settings-trigger-btn" onclick="abrirModalConfig()">⚙️</button>
@@ -362,6 +387,6 @@
 
     </main>
 
-    <script src="auth.js"></script>
+    <script defer src="auth.js"></script>
 </body>
 </html>
