@@ -26,10 +26,19 @@
                     window.clearTimeout(fallback);
                     splash.close();
                 };
-                const fallback = window.setTimeout(closeSplash, 4500);
+                let fallback = window.setTimeout(closeSplash, 4500);
 
                 splash.querySelector("img").decode().then(() => {
-                    window.setTimeout(closeSplash, 1800);
+                    if (!splash.open) return;
+
+                    window.clearTimeout(fallback);
+                    window.setTimeout(() => {
+                        if (!splash.open) return;
+
+                        splash.addEventListener("animationend", closeSplash, { once: true });
+                        splash.classList.add("is-fading");
+                        fallback = window.setTimeout(closeSplash, 900);
+                    }, 1800);
                 }, closeSplash);
             }
         }

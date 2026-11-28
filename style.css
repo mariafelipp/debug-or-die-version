@@ -41,6 +41,24 @@ body {
     background: #000;
 }
 
+.app-splash::backdrop {
+    background: transparent;
+}
+
+.app-splash[open].is-fading {
+    animation: splash-fade-out 550ms ease-in-out both;
+}
+
+@keyframes splash-fade-out {
+    to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-splash[open].is-fading {
+        animation-duration: 1ms;
+    }
+}
+
 .app-splash img {
     width: min(88vw, 82dvh, 440px);
     height: auto;
